@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Subscribe · The Gita Drop</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg:#F2EAD8; --card:#FBF6EA; --ink:#2B2416; --ink-faint:#7A6E58; --gold:#C78B0E; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--ink); font-family:Georgia, 'Times New Roman', serif; padding:24px; }
+  .card { background:var(--card); max-width:440px; width:100%; padding:40px 32px; border-radius:14px;
+          text-align:center; box-shadow:0 6px 28px rgba(43,36,22,0.08); }
+  .logo { font-size:1.1rem; margin-bottom:24px; }
+  .logo span { color:var(--gold); font-style:italic; }
+  h1 { font-size:1.45rem; font-weight:normal; margin:0 0 10px; }
+  p { color:var(--ink-faint); font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size:0.92rem; line-height:1.5; margin:0 0 6px; }
+  .dots::after { content:''; animation:dots 1.2s steps(4,end) infinite; }
+  @keyframes dots { 0%{content:''} 25%{content:'.'} 50%{content:'..'} 75%{content:'...'} }
+  .btn { display:inline-block; margin-top:22px; background:var(--gold); color:#fff; text-decoration:none;
+         padding:13px 26px; border-radius:8px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size:0.95rem; }
+  .alt { margin-top:18px; font-size:0.82rem; }
+  .alt a { color:var(--gold); }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">The <span>Gita Drop</span></div>
+    <h1>Taking you to checkout<span class="dots"></span></h1>
+    <p id="price-msg">One year of the Bhagavad Gita, one verse every morning.</p>
+    <a id="go" class="btn" href="https://rzp.io/rzp/SCdz2Rl">Continue to payment</a>
+    <p class="alt" id="alt"></p>
+  </div>
+
+<script>
+/*
+  Region router for the payment links in the Brevo emails.
+  India  -> INR page (₹1,599)
+  Others -> USD page ($39)
+
+  Order of checks:
+    1. ?region=IN or ?region=INTL in the link (from the Brevo contact's PRICE_REGION, if set)
+    2. IP lookup (api.country.is), same service the homepage uses
+    3. Device timezone (Asia/Kolkata or Asia/Calcutta = India)
+  The page also shows a link to the other price in case the guess is wrong.
+*/
+(function () {
+  var PAGES = {
+    IN:   { url: 'https://rzp.io/rzp/SCdz2Rl', label: '₹1,599 / year' },
+    INTL: { url: 'https://rzp.io/rzp/pkRCo0M', label: '$39 / year' }
+  };
+
+  var done = false;
+  function go(region) {
+    if (done) return;
+    done = true;
+    var p = PAGES[region] || PAGES.IN;
+    var other = region === 'IN' ? 'INTL' : 'IN';
+    document.getElementById('go').href = p.url;
+    document.getElementById('price-msg').textContent = 'Your price: ' + p.label;
+    document.getElementById('alt').innerHTML = region === 'IN'
+      ? 'Outside India? <a href="' + PAGES.INTL.url + '">Pay $39 instead</a>'
+      : 'In India? <a href="' + PAGES.IN.url + '">Pay ₹1,599 instead</a>';
+    setTimeout(function () { window.location.replace(p.url); }, 600);
+  }
+
+  /* Timezone guess, used as the fallback */
+  var tzRegion = 'INTL';
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (/^Asia\/(Kolkata|Calcutta)$/.test(tz)) tzRegion = 'IN';
+  } catch (e) { tzRegion = 'IN'; }
+
+  /* 1. Region passed in the link */
+  var param = '';
+  try { param = (new URLSearchParams(window.location.search).get('region') || '').trim().toUpperCase(); } catch (e) {}
+  if (param === 'IN' || param === 'INTL') { go(param); return; }
+
+  /* 2. IP lookup, with the timezone as a fallback after 2.5 seconds */
+  var timer = setTimeout(function () { go(tzRegion); }, 2500);
+  try {
+    fetch('https://api.country.is/')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var c = data && data.country ? String(data.country).trim().toUpperCase() : '';
+        clearTimeout(timer);
+        if (c.length === 2) go(c === 'IN' ? 'IN' : 'INTL');
+        else go(tzRegion);
+      })
+      .catch(function () { clearTimeout(timer); go(tzRegion); });
+  } catch (e) { clearTimeout(timer); go(tzRegion); }
+})();
+</script>
+</body>
+</html>
