@@ -181,7 +181,8 @@
   .kid{transform-origin:50% 100%;animation:breathe 4.2s .6s ease-in-out infinite}
   .mom-head{transform-origin:50% 90%;animation:nod 6s ease-in-out infinite}
   .kid-head{transform-origin:40% 90%;animation:tilt 6s ease-in-out infinite}
-  .pony{transform-origin:0% 20%;animation:swish 6s ease-in-out infinite}
+  .pony{transform-origin:50% 0%;animation:sway 6s ease-in-out infinite}
+  @keyframes sway{0%,100%{transform:none}50%{transform:skewX(-2deg)}}
   .eyes{transform-origin:center;animation:blink 4.5s infinite}
   .point{transform-origin:100% 50%;animation:pointy 6s ease-in-out infinite}
   .flame{transform-origin:50% 100%;animation:flicker 1.5s ease-in-out infinite alternate}
@@ -236,25 +237,36 @@
 
       <!-- MOTHER -->
       <g class="mom">
-        <!-- saree body -->
-        <path d="M92 168 Q128 146 164 168 L186 258 Q130 268 72 258 Z" fill="#C04F2D"/>
-        <path d="M100 162 Q118 196 176 236 L182 252 Q120 214 94 170 Z" fill="#F0C84A" opacity=".85"/>
-        <path d="M74 252 Q130 262 184 252" stroke="#F0C84A" stroke-width="3" fill="none"/>
+        <!-- black saree with lime border and block-print motifs -->
+        <path d="M92 168 Q128 146 164 168 L186 258 Q130 268 72 258 Z" fill="#2B2238" stroke="#F0C84A" stroke-opacity=".25"/>
+        <path d="M100 162 Q118 196 176 236 L182 252 Q120 214 94 170 Z" fill="#352A45"/>
+        <path d="M100 162 Q118 196 176 236" stroke="#C9D63E" stroke-width="3" fill="none"/>
+        <g fill="#8FA3B5" opacity=".9"><ellipse cx="124" cy="206" rx="4" ry="7" transform="rotate(-30 124 206)"/><ellipse cx="132" cy="216" rx="4" ry="7" transform="rotate(-30 132 216)"/><ellipse cx="140" cy="226" rx="3.5" ry="6" transform="rotate(-30 140 226)"/></g>
+        <g fill="none" stroke="#E9D9A6" stroke-width="1.6"><path d="M98 236q6-8 12 0q-6 4-12 0Z"/><path d="M148 244q7-9 14 0q-7 5-14 0Z"/><circle cx="118" cy="244" r="4"/></g>
+        <path d="M74 252 Q130 262 184 252" stroke="#C9D63E" stroke-width="2.5" fill="none"/>
         <!-- neck + head -->
-        <rect x="122" y="138" width="14" height="16" rx="5" fill="#B97A57"/>
+        <rect x="122" y="140" width="14" height="18" rx="5" fill="#DDAE8B"/>
         <g class="mom-head">
-          <circle cx="129" cy="118" r="25" fill="#C98E6B"/>
-          <path d="M104 116 Q106 90 130 92 Q154 92 155 116 Q146 104 130 104 Q114 104 104 116Z" fill="#2B1B3F"/>
-          <circle cx="104" cy="112" r="12" fill="#2B1B3F"/>
-          <circle cx="104" cy="112" r="4" fill="#F0C84A" opacity=".7"/>
-          <circle cx="129" cy="109" r="2" fill="#C04F2D"/>
+          <path d="M103.4 116.8 Q101.6 88.2 129.0 88.2 Q156.4 88.2 154.6 116.8 Q143.3 108.5 129.0 108.5 Q114.7 108.5 103.4 116.8 Z" fill="#3A2724"/>
+            <path d="M105.2 107.3 Q98.7 124.0 99.8 138.2 Q99.8 148.9 93.3 154.3 Q101.0 160.2 108.2 154.3 Q113.5 148.3 111.7 135.8 Q110.6 122.8 111.2 110.9 Z" fill="#3A2724"/>
+            <path d="M152.8 107.3 Q159.3 124.0 158.2 138.2 Q158.2 148.9 164.7 154.3 Q157.0 160.2 149.8 154.3 Q144.5 148.3 146.3 135.8 Q147.4 122.8 146.8 110.9 Z" fill="#3A2724"/>
+            <path d="M104.0 124.0 Q102.2 138.2 98.1 150.1 M154.0 124.0 Q155.8 138.2 159.9 150.1" stroke="#634640" stroke-width="1.31" fill="none" stroke-linecap="round"/>
+          <circle cx="129" cy="118" r="25" fill="#EBC2A2"/>
+          <path d="M118.3 91.3 Q107.0 93.6 104.5 114.4 Q108.2 103.1 117.7 98.5 Z" fill="#3A2724"/>
+            <path d="M118.3 91.3 Q144.5 89.0 153.5 110.9 Q153.5 118.0 152.1 122.2 Q148.6 106.1 134.9 102.1 Q125.4 99.9 116.5 103.2 Q117.1 96.6 118.3 91.3 Z" fill="#3A2724"/>
+            <path d="M123.0 94.2 Q138.5 94.9 148.0 106.1 M120.7 98.5 Q132.6 97.5 142.1 102.5" stroke="#634640" stroke-width="1.31" fill="none" stroke-linecap="round"/>
+            <path d="M126.6 92.8 Q140.9 93.5 149.8 104.3" stroke="#CDBFAE" stroke-width="1.78" fill="none" stroke-linecap="round"/>
+            <path d="M113.5 94.9 Q108.2 99.6 106.4 107.3" stroke="#634640" stroke-width="1.19" fill="none" stroke-linecap="round"/>
+          
           <path d="M117 121q4 3.5 8 0M133 121q4 3.5 8 0" stroke="#2B1B3F" stroke-width="2" fill="none" stroke-linecap="round"/>
-          <path d="M123 131q6 5 12 0" stroke="#2B1B3F" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M115 113q4-2.5 9-1M134 112q5-1.5 9 1" stroke="#2B1B3F" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M122 131q7 5 14 0" stroke="#7A3E36" stroke-width="2" fill="none" stroke-linecap="round"/>
           <circle cx="116" cy="128" r="4" fill="#E0726B" opacity=".35"/><circle cx="142" cy="128" r="4" fill="#E0726B" opacity=".35"/>
-          <circle cx="151" cy="124" r="2.5" fill="#F0C84A"/>
+          
         </g>
         <!-- arm holding book -->
-        <path d="M150 172 Q168 196 176 208" stroke="#B97A57" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M150 172 Q168 196 176 208" stroke="#2B2238" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="176" cy="208" r="5.5" fill="#DDAE8B"/>
       </g>
 
       <!-- BOOK -->
@@ -270,20 +282,26 @@
 
       <!-- DAUGHTER -->
       <g class="kid">
-        <path d="M214 196 Q240 180 266 196 L280 258 Q240 266 200 258 Z" fill="#7A8C6E"/>
-        <path d="M228 190 Q240 200 252 190" stroke="#FAF6EF" stroke-width="2" fill="none" opacity=".6"/>
-        <path d="M204 252 Q240 260 278 252" stroke="#5E6E54" stroke-width="3" fill="none"/>
+        <path d="M214 196 Q240 180 266 196 L280 258 Q240 266 200 258 Z" fill="#211C30" stroke="#F0C84A" stroke-opacity=".2"/>
+        <path d="M228 190 L240 210 L252 190" stroke="#3563E0" stroke-width="4" fill="none" stroke-linejoin="round"/>
+        <g fill="#D7E4F7"><circle cx="231" cy="196" r="1.4"/><circle cx="235" cy="203" r="1.4"/><circle cx="245" cy="203" r="1.4"/><circle cx="249" cy="196" r="1.4"/><circle cx="240" cy="214" r="1.4"/></g>
+        <path d="M230 222q6-6 10 0q4-6 10 0M226 236q8-7 14 0" stroke="#3563E0" stroke-width="1.6" fill="none" opacity=".85"/>
+        <path d="M262 238 L276 236 L279 250 L266 252Z" fill="#22A6BC"/>
+        <path d="M204 252 Q240 260 278 252" stroke="#3563E0" stroke-width="2.5" fill="none" opacity=".8"/>
         <!-- pointing arm -->
-        <path class="point" d="M222 206 Q212 210 204 212" stroke="#B97A57" stroke-width="9" fill="none" stroke-linecap="round"/>
-        <rect x="234" y="170" width="11" height="14" rx="4" fill="#B97A57"/>
+        <path class="point" d="M222 206 Q212 210 204 212" stroke="#211C30" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <circle cx="204" cy="212" r="4.6" fill="#C48C6A"/>
+        <rect x="234" y="170" width="11" height="14" rx="4" fill="#C48C6A"/>
         <g class="kid-head">
-          <g class="pony"><path d="M255 138 Q288 136 284 178 Q274 158 257 154Z" fill="#2B1B3F"/></g>
-          <circle cx="240" cy="153" r="21" fill="#C98E6B"/>
-          <path d="M219 150 Q220 128 240 130 Q260 130 261 150 Q252 140 240 141 Q226 141 219 150Z" fill="#2B1B3F"/>
-          <circle cx="257" cy="140" r="4" fill="#C04F2D"/>
-          <g class="eyes"><circle cx="232" cy="156" r="2.4" fill="#2B1B3F"/><circle cx="246" cy="156" r="2.4" fill="#2B1B3F"/></g>
-          <ellipse cx="238" cy="165" rx="2.6" ry="3" fill="#2B1B3F"/>
+          <g class="pony"><path d="M221 150 Q219 128 240 128 Q263 128 262 150 Q265 176 277 199 L253 199 Q248 190 246 186 L232 186 Q228 191 216 193 Q222 176 221 150Z" fill="#14111C"/></g>
+          <circle cx="240" cy="153" r="21" fill="#D6A07E"/>
+          <path d="M220 153 Q220 134 229 131 Q252 127.5 261.5 144 Q263 162 257 175 Q255 157 248 147 Q240 140 229 138.5 Q223 143 220 153Z" fill="#14111C"/>
+          <path d="M246 132 Q254 135 258 141" stroke="#3A3550" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M226 150q4-3 9-1M242 149q5-2 9 1" stroke="#14111C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g class="eyes"><path d="M228 156q4-3.4 8 0q-4 2.6-8 0Z" fill="#1A0F2E"/><path d="M242 156q4-3.4 8 0q-4 2.6-8 0Z" fill="#1A0F2E"/></g>
+          <path d="M231 163.5 Q238 171 245 163.5Z" fill="#8A3B46"/><path d="M232.5 164.2 Q238 166.4 243.5 164.2 Q238 168.4 232.5 164.2Z" fill="#fff"/>
           <circle cx="226" cy="162" r="3.5" fill="#E0726B" opacity=".35"/><circle cx="252" cy="162" r="3.5" fill="#E0726B" opacity=".35"/>
+          <g class="jhumka"><path d="M219 158v4" stroke="#B9B9C4" stroke-width="1"/><path d="M215.5 167 Q219 160 222.5 167Z" fill="#B9B9C4"/><path d="M215 167h8q0 4-4 5q-4-1-4-5Z" fill="#8C8C98"/><circle cx="216.5" cy="173" r=".9" fill="#B9B9C4"/><circle cx="219" cy="173.6" r=".9" fill="#B9B9C4"/><circle cx="221.5" cy="173" r=".9" fill="#B9B9C4"/></g>
         </g>
       </g>
 
@@ -506,7 +524,22 @@
   .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem;max-width:960px;margin:0 auto}
   .card{background:#fff;border:1.5px solid var(--parchment);border-radius:6px;padding:2.5rem;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
   .card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(26,15,46,.1)}
-  .card .avatar{width:64px;height:64px;margin-bottom:1.25rem}
+  .card .avatar{width:120px;height:120px;margin-bottom:1.25rem;overflow:visible;transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
+  .card:hover .avatar{transform:scale(1.06) rotate(-2deg)}
+  .avatar *{transform-box:fill-box}
+  .pm-head{transform-origin:50% 90%;animation:nod 5s ease-in-out infinite}
+  .pm-book{transform-origin:50% 100%;animation:bobb 5s ease-in-out infinite}
+  .pm-spark{transform-origin:center;animation:spk 2.6s ease-in-out infinite}
+  .av-glow{animation:glow 4s ease-in-out infinite alternate}
+  .pd-head{transform-origin:50% 90%;animation:tilt 5s ease-in-out infinite}
+  .pd-pony{transform-origin:0% 15%;animation:swish 5s ease-in-out infinite}
+  .pd-eyes,.pm-eyes{transform-origin:center;animation:blink 4s infinite}.pm-eyes{animation-delay:1.7s}
+  .jhumka{transform-origin:50% 0%;animation:jh 2.6s ease-in-out infinite}
+  @keyframes jh{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+  .pd-q{transform-origin:center;animation:qbob 5s ease-in-out infinite}
+  @keyframes bobb{0%,100%{transform:none}50%{transform:translateY(-2px)}}
+  @keyframes spk{0%,100%{transform:scale(.6);opacity:.4}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+  @keyframes qbob{0%,10%{opacity:0;transform:translateY(6px) scale(.7)}25%,70%{opacity:1;transform:rotate(-8deg)}85%,100%{opacity:0;transform:translateY(-8px)}}
   .card h3{font-family:var(--serif);font-weight:500;font-size:1.9rem;line-height:1.1;margin-bottom:.35rem}
   .card .role{font-size:.88rem;color:var(--gold);margin-bottom:1.25rem;display:block}
   .card ul{list-style:none;display:grid;gap:.55rem}
@@ -526,7 +559,45 @@
   <div class="cards">
     <div class="card reveal">
       <div class="blob" style="background:var(--terra)"></div>
-      <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#F2EAD8"/><circle cx="32" cy="25" r="10" fill="#C04F2D"/><path d="M14 54c2-12 10-17 18-17s16 5 18 17" fill="#C04F2D"/><path d="M22 47h20v6H22z" fill="#FAF6EF"/></svg>
+      <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustration of the mother in a black saree with a lime border, holding the Gita">
+        <defs><clipPath id="cm"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+        <circle cx="60" cy="60" r="60" fill="#F2EAD8"/>
+        <circle class="av-glow" cx="60" cy="58" r="40" fill="#F0C84A" opacity=".18"/>
+        <g clip-path="url(#cm)">
+          <path d="M18 122 Q22 86 60 83 Q98 86 102 122Z" fill="#2B2238"/>
+          <path d="M36 87 Q64 99 88 122 L72 122 Q54 104 31 92Z" fill="#352A45"/>
+          <path d="M36 87 Q64 99 88 122" stroke="#C9D63E" stroke-width="3" fill="none"/>
+          <g fill="#8FA3B5"><ellipse cx="58" cy="99" rx="2.6" ry="5" transform="rotate(-35 58 99)"/><ellipse cx="64" cy="105" rx="2.6" ry="5" transform="rotate(-35 64 105)"/></g>
+          <g fill="none" stroke="#E9D9A6" stroke-width="1.3"><path d="M26 110q5-6 10 0q-5 3-10 0Z"/><path d="M84 104q5-6 10 0q-5 3-10 0Z"/></g>
+          <rect x="54" y="68" width="12" height="17" rx="4" fill="#DDAE8B"/>
+          <g class="pm-head">
+            <path d="M38.5 54 Q37 30 60 30 Q83 30 81.5 54 Q72 47 60 47 Q48 47 38.5 54Z" fill="#3A2724"/>
+            <path d="M40 46 Q34.5 60 35.5 72 Q35.5 81 30 85.5 Q36.5 90.5 42.5 85.5 Q47 80.5 45.5 70 Q44.5 59 45 49Z" fill="#3A2724"/>
+            <path d="M80 46 Q85.5 60 84.5 72 Q84.5 81 90 85.5 Q83.5 90.5 77.5 85.5 Q73 80.5 74.5 70 Q75.5 59 75 49Z" fill="#3A2724"/>
+            <path d="M39 60 Q37.5 72 34 82M81 60 Q82.5 72 86 82" stroke="#634640" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <circle cx="60" cy="55" r="21" fill="#EBC2A2"/>
+            <path d="M51 32.6 Q41.5 34.5 39.4 52 Q42.5 42.5 50.5 38.6Z" fill="#3A2724"/>
+            <path d="M51 32.6 Q73 30.6 80.6 49 Q80.6 55 79.4 58.5 Q76.5 45 65 41.6 Q57 39.8 49.5 42.6 Q50 37 51 32.6Z" fill="#3A2724"/>
+            <path d="M55 35 Q68 35.6 76 45M53 38.6 Q63 37.8 71 42" stroke="#634640" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path d="M58 33.8 Q70 34.4 77.5 43.5" stroke="#CDBFAE" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M47 35.6 Q42.5 39.5 41 46" stroke="#634640" stroke-width="1" fill="none" stroke-linecap="round"/>
+            
+            <path d="M47.5 51q3.5-2 7.5-.8M65 50.2q4-1.2 7.5.8" stroke="#2B1B3F" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <g class="pm-eyes"><ellipse cx="52" cy="56.5" rx="2.6" ry="2.9" fill="#1A0F2E"/><ellipse cx="68" cy="56.5" rx="2.6" ry="2.9" fill="#1A0F2E"/><circle cx="52.9" cy="55.6" r=".9" fill="#fff"/><circle cx="68.9" cy="55.6" r=".9" fill="#fff"/></g>
+            <path d="M48.5 60q3.5 2 7 0M64.5 60q3.5 2 7 0" stroke="#8A5A44" stroke-width="1" fill="none" opacity=".7"/>
+            <path d="M52.5 66 Q60 71.5 67.5 66" stroke="#7A3E36" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+            <circle cx="46" cy="64" r="3.4" fill="#E0726B" opacity=".33"/><circle cx="74" cy="64" r="3.4" fill="#E0726B" opacity=".33"/>
+            
+          </g>
+          <g class="pm-book">
+            <path d="M40 104 Q50 99 60 104 L60 118 Q50 113 40 118Z" fill="#FAF6EF"/>
+            <path d="M80 104 Q70 99 60 104 L60 118 Q70 113 80 118Z" fill="#EDE3CE"/>
+            <path d="M44 108q6-3 12 0M64 108q6-3 12 0" stroke="#8B7FA8" stroke-width="1" fill="none"/>
+            <circle cx="38" cy="112" r="4.5" fill="#DDAE8B"/><circle cx="82" cy="112" r="4.5" fill="#DDAE8B"/>
+          </g>
+        </g>
+        <path class="pm-spark" d="M95 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#C78B0E"/>
+      </svg>
       <h3>The Mother</h3>
       <span class="role">Keeps it true</span>
       <ul>
@@ -538,7 +609,33 @@
     </div>
     <div class="card reveal d1">
       <div class="blob" style="background:var(--sage)"></div>
-      <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#F2EAD8"/><circle cx="32" cy="25" r="10" fill="#7A8C6E"/><path d="M14 54c2-12 10-17 18-17s16 5 18 17" fill="#7A8C6E"/><path d="M40 18l6-6M43 21l7-2" stroke="#C78B0E" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Illustration of the daughter with long hair, a jhumka earring and a black and blue embroidered kurta">
+        <defs><clipPath id="cd"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+        <circle cx="60" cy="60" r="60" fill="#F2EAD8"/>
+        <g clip-path="url(#cd)">
+          <g class="pd-head">
+            <path d="M41 50 Q40 32 60 32 Q83 32 82 56 Q86 84 99 112 L72 112 Q66 96 62 90 L46 90 Q44 96 33 99 Q39 80 41 50Z" fill="#14111C"/>
+          </g>
+          <path d="M20 122 Q24 90 60 87 Q96 90 100 122Z" fill="#211C30"/>
+          <path d="M47 89 L60 108 L73 89" stroke="#3563E0" stroke-width="4.5" fill="none" stroke-linejoin="round"/>
+          <g fill="#D7E4F7" stroke="#3563E0" stroke-width=".6"><circle cx="50.5" cy="96" r="1.6"/><circle cx="55" cy="102.5" r="1.6"/><circle cx="65" cy="102.5" r="1.6"/><circle cx="69.5" cy="96" r="1.6"/><circle cx="60" cy="113" r="1.6"/></g>
+          <path d="M34 104q6-7 11 0q-5 4-11 0ZM75 106q6-7 11 0q-5 4-11 0Z" fill="none" stroke="#3563E0" stroke-width="1.4"/>
+          <path d="M88 100 L104 96 L106 122 L92 122Z" fill="#22A6BC"/><path d="M88 100 L104 96" stroke="#3563E0" stroke-width="3"/>
+          <rect x="54" y="72" width="12" height="17" rx="4" fill="#C48C6A"/>
+          <g class="pd-head">
+            <circle cx="60" cy="57" r="19.5" fill="#D6A07E"/>
+            <path d="M40.5 55 Q40 38 49 35.5 Q71 32 80.5 48 Q82 65 76 80 Q74 62 67 51 Q59 44.5 48 42.5 Q42.5 46 40.5 55Z" fill="#14111C"/>
+            <path d="M64 37.5 Q73 40 78 47" stroke="#3A3550" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M45.5 52q4.5-3.2 10-1.4M62.5 50.6q5-1.6 9.5 1.6" stroke="#14111C" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+            <g class="pd-eyes"><path d="M47 57.5q4.5-4 9 0q-4.5 3-9 0Z" fill="#1A0F2E"/><path d="M63 57.5q4.5-4 9 0q-4.5 3-9 0Z" fill="#1A0F2E"/><circle cx="52.3" cy="56.6" r=".8" fill="#fff"/><circle cx="68.3" cy="56.6" r=".8" fill="#fff"/></g>
+            <path d="M51 65.5 Q60 75 69 65.5Z" fill="#8A3B46"/><path d="M52.6 66.3 Q60 69 67.4 66.3 Q60 71.6 52.6 66.3Z" fill="#fff"/>
+            <path d="M51 65.5 Q60 67.4 69 65.5" stroke="#C9707A" stroke-width="1.2" fill="none"/>
+            <circle cx="46" cy="64" r="3.4" fill="#E0726B" opacity=".35"/><circle cx="74" cy="64" r="3.4" fill="#E0726B" opacity=".35"/>
+            <g class="jhumka"><path d="M40.5 60v5" stroke="#B9B9C4" stroke-width="1.1"/><path d="M36 71 Q40.5 63 45 71Z" fill="#B9B9C4"/><path d="M35.5 71h10q0 5-5 6.2q-5-1.2-5-6.2Z" fill="#8C8C98"/><path d="M37 73.2h7" stroke="#D7D7DE" stroke-width=".8"/><circle cx="37" cy="78.2" r="1" fill="#B9B9C4"/><circle cx="40.5" cy="79" r="1" fill="#B9B9C4"/><circle cx="44" cy="78.2" r="1" fill="#B9B9C4"/></g>
+          </g>
+        </g>
+        <text class="pd-q" x="88" y="30" font-family="Cormorant Garamond, Georgia, serif" font-size="26" font-style="italic" fill="#C78B0E">?</text>
+      </svg>
       <h3>The Daughter</h3>
       <span class="role">Keeps it relatable</span>
       <ul>
